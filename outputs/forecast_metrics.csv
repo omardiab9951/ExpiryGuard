@@ -1,0 +1,31 @@
+horizon_days,model,n,WAPE,MAE_units,bias_pct
+14,ExpiryGuard (LightGBM),97209,0.388,5.8465,-2.8059
+14,baseline: last-28-day rate,97209,0.4179,6.2971,0.6516
+14,baseline: last-91-day rate,97209,0.4003,6.0319,0.4385
+14,baseline: last-364-day rate,97209,0.4386,6.6091,0.7896
+14,baseline: same window last year,97209,0.61,9.1914,1.5741
+30,ExpiryGuard (LightGBM),89378,0.3137,10.1229,-2.1209
+30,baseline: last-28-day rate,89378,0.3589,11.5795,1.1563
+30,baseline: last-91-day rate,89378,0.3248,10.4798,1.3271
+30,baseline: last-364-day rate,89378,0.366,11.8107,1.269
+30,baseline: same window last year,89378,0.5092,16.4313,1.0753
+60,ExpiryGuard (LightGBM),81593,0.2778,17.983,-2.6554
+60,baseline: last-28-day rate,81593,0.3341,21.6276,2.016
+60,baseline: last-91-day rate,81593,0.2874,18.5992,2.0641
+60,baseline: last-364-day rate,81593,0.3238,20.9566,1.4366
+60,baseline: same window last year,81593,0.4452,28.8176,2.0965
+90,ExpiryGuard (LightGBM),73848,0.2729,26.6313,-2.6469
+90,baseline: last-28-day rate,73848,0.3299,32.1974,2.8895
+90,baseline: last-91-day rate,73848,0.2804,27.3608,2.5864
+90,baseline: last-364-day rate,73848,0.309,30.1586,1.4139
+90,baseline: same window last year,73848,0.4168,40.6744,2.5324
+180,ExpiryGuard (LightGBM),51119,0.2753,53.6298,-0.1184
+180,baseline: last-28-day rate,51119,0.3528,68.7124,6.5173
+180,baseline: last-91-day rate,51119,0.2951,57.4887,5.726
+180,baseline: last-364-day rate,51119,0.2984,58.1243,2.9958
+180,baseline: same window last year,51119,0.3682,71.7138,3.4329
+365,ExpiryGuard (LightGBM),3580,0.264,104.3613,0.0165
+365,baseline: last-28-day rate,3580,0.3539,139.9027,4.4397
+365,baseline: last-91-day rate,3580,0.28,110.6841,0.2791
+365,baseline: last-364-day rate,3580,0.296,117.019,5.4083
+365,baseline: same window last year,3580,0.296,117.019,5.4083
