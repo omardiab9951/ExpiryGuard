@@ -1,0 +1,10 @@
+metric,value
+products total,3935.0
+confirmed,431.0
+approximate,3504.0
+unmapped,0.0
+sales rows,618201.0
+stock rows,766108.0
+% of sales rows confirmed,11.6
+% of sales rows approximate,88.4
+% of sales rows unmapped,0.0
