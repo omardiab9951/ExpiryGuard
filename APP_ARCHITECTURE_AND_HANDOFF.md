@@ -247,7 +247,6 @@ erDiagram
 ## 6. Frontend Clinical Dashboard (`app/templates/` & `app/static/`)
 
 - **Views (`app.js`):** `#overview` (expired alert banner, 4 KPI cards, expiry-window bar chart, batch-health donut chart, priority table), `#inventory` (FEFO batches + live search/status filter + Medicine catalogue with RTL Arabic names + `<dialog>` modals), `#sales` (FEFO batch auto-selection, expired-batch filter & hint, `max` stock validation), `#predictions` (severity filter chips + Recalculate).
-- **Scale & Accessibility:** `pagedTable()` renders 100 rows per step with `Show 100 more`; tables collapse into key-value cards at `<= 640px`; `16/16` audited UI color pairs meet WCAG 2.1 AA (`>= 4.5:1`), with skip navigation, `aria-current`, `aria-invalid`, and keyboard drawer/modal support.
 
 ---
 
