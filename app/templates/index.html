@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ExpiryGuard pharmacy inventory and expiry-risk dashboard">
+  <meta name="theme-color" content="#0F2433">
+  <title>ExpiryGuard · Pharmacy Intelligence</title>
+  <link rel="icon" href="/static/images/expiryguard-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- Icon sprite (stroke icons, 24x24) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11l2-8H6.2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <a class="brand" href="/" aria-label="ExpiryGuard home">
+      <span class="brand-logo"><img src="/static/images/expiryguard-mark.png" alt=""></span>
+      <span class="brand-text"><strong>ExpiryGuard</strong><small>Pharmacy intelligence</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <p class="nav-label">Workspace</p>
+      <ul class="nav-list">
+        <li><button class="nav-item active" data-view="overview" aria-current="page"><svg class="icon"><use href="#i-grid"/></svg><span>Overview</span></button></li>
+        <li><button class="nav-item" data-view="inventory"><svg class="icon"><use href="#i-box"/></svg><span>Inventory</span></button></li>
+        <li><button class="nav-item" data-view="sales"><svg class="icon"><use href="#i-cart"/></svg><span>Record sales</span></button></li>
+        <li><button class="nav-item" data-view="predictions"><svg class="icon"><use href="#i-alert"/></svg><span>Risk predictions</span><span class="nav-badge hidden" id="navRiskCount" aria-label="batches at risk"></span></button></li>
+      </ul>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="engine-card" id="engineCard">
+        <svg class="icon"><use href="#i-cpu"/></svg>
+        <div><span class="engine-label">Prediction engine</span><strong id="engineName">Checking…</strong></div>
+      </div>
+      <p class="sidebar-note"><svg class="icon"><use href="#i-shield"/></svg>Decision support only. Expired stock must never be sold.</p>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <div class="content">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <div class="topbar-title">
+        <p class="crumb">ExpiryGuard <span aria-hidden="true">/</span> <span id="crumbCurrent">Overview</span></p>
+        <h1 id="pageTitle">Overview</h1>
+      </div>
+      <div class="topbar-actions">
+        <span class="date-chip" id="todayChip"><svg class="icon"><use href="#i-clock"/></svg><span></span></span>
+        <button class="btn btn-primary" id="topSaleBtn" data-go="sales" aria-label="Record sale"><svg class="icon"><use href="#i-plus"/></svg><span>Record sale</span></button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- ============ OVERVIEW ============ -->
+      <section id="overviewView" class="view" aria-labelledby="pageTitle">
+        <div class="alert alert-danger hidden" id="expiredAlert" role="alert">
+          <svg class="icon"><use href="#i-alert"/></svg>
+          <div><strong id="expiredAlertTitle"></strong><span>Quarantine these batches and follow your disposal or return policy.</span></div>
+          <button class="btn btn-sm btn-danger-ghost" data-go="predictions">Review</button>
+        </div>
+
+        <section class="kpi-grid" aria-label="Key figures">
+          <article class="kpi"><div class="kpi-icon tone-info"><svg class="icon"><use href="#i-pill"/></svg></div><div><p class="kpi-label">Medicines</p><p class="kpi-value" id="kpiMedicines">—</p><p class="kpi-sub">In your catalogue</p></div></article>
+          <article class="kpi"><div class="kpi-icon tone-primary"><svg class="icon"><use href="#i-layers"/></svg></div><div><p class="kpi-label">Active batches</p><p class="kpi-value" id="kpiBatches">—</p><p class="kpi-sub"><span id="kpiUnits">—</span> units in stock</p></div></article>
+          <article class="kpi"><div class="kpi-icon tone-warning"><svg class="icon"><use href="#i-clock"/></svg></div><div><p class="kpi-label">Batches at risk</p><p class="kpi-value" id="kpiRisk">—</p><p class="kpi-sub"><span id="kpiSoon">—</span> expiring within 90 days</p></div></article>
+          <article class="kpi kpi-danger"><div class="kpi-icon tone-danger"><svg class="icon"><use href="#i-coins"/></svg></div><div><p class="kpi-label">Value at risk</p><p class="kpi-value"><span id="kpiValue">—</span> <small>EGP</small></p><p class="kpi-sub">Predicted unsold by expiry</p></div></article>
+        </section>
+
+        <div class="grid-2">
+          <section class="card">
+            <header class="card-head"><div><h2>Value at risk by expiry window</h2><p>Estimated EGP of stock predicted to remain unsold</p></div></header>
+            <div class="card-body"><div id="chartWindows" class="bar-chart"><div class="loading">Loading…</div></div></div>
+          </section>
+          <section class="card">
+            <header class="card-head"><div><h2>Batch health</h2><p>Batches with stock on hand</p></div></header>
+            <div class="card-body donut-wrap" id="chartHealth"><div class="loading">Loading…</div></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <header class="card-head"><div><h2>Priority actions</h2><p>Highest-value batches predicted to go unsold</p></div><button class="btn btn-ghost btn-sm" data-go="predictions">View all <svg class="icon"><use href="#i-arrow"/></svg></button></header>
+          <div id="overviewTable" class="table-wrap"><div class="loading">Loading inventory insights…</div></div>
+        </section>
+      </section>
+
+      <!-- ============ INVENTORY ============ -->
+      <section id="inventoryView" class="view hidden" aria-labelledby="pageTitle">
+        <section class="card">
+          <header class="card-head">
+            <div><h2>Stock batches</h2><p>Sorted by expiry date (first-expiry, first-out)</p></div>
+            <div class="card-actions">
+              <label class="search"><svg class="icon"><use href="#i-search"/></svg><span class="sr-only">Search batches</span><input type="search" id="batchSearch" placeholder="Search medicine or batch…"></label>
+              <label class="sr-only" for="batchFilter">Filter by status</label>
+              <select id="batchFilter" class="select-sm"><option value="all">All statuses</option><option value="expired">Expired</option><option value="near">Near expiry (≤ 90 days)</option><option value="ok">In date</option><option value="empty">Out of stock</option></select>
+              <button class="btn btn-primary btn-sm" id="openBatch"><svg class="icon"><use href="#i-plus"/></svg>Add batch</button>
+            </div>
+          </header>
+          <div id="batchTable" class="table-wrap"><div class="loading">Loading batches…</div></div>
+        </section>
+
+        <section class="card">
+          <header class="card-head">
+            <div><h2>Medicine catalogue</h2><p>Products and selling prices</p></div>
+            <div class="card-actions"><button class="btn btn-secondary btn-sm" id="openMedicine"><svg class="icon"><use href="#i-plus"/></svg>Add medicine</button></div>
+          </header>
+          <div id="medicineTable" class="table-wrap"><div class="loading">Loading catalogue…</div></div>
+        </section>
+      </section>
+
+      <!-- ============ SALES ============ -->
+      <section id="salesView" class="view hidden" aria-labelledby="pageTitle">
+        <div class="sales-layout">
+          <section class="card">
+            <header class="card-head"><div><h2>New sale</h2><p>Linking a batch deducts its stock automatically</p></div></header>
+            <form id="saleForm" class="card-body form-stack" novalidate>
+              <div class="field"><label for="saleMedicine">Medicine <span class="req">*</span></label><select name="medicine_id" id="saleMedicine" required></select></div>
+              <div class="field"><label for="saleBatch">Batch</label><select name="batch_id" id="saleBatch"><option value="">Do not link to a batch</option></select><p class="hint" id="saleBatchHint">Batches are listed by expiry date. Expired batches can't be selected.</p></div>
+              <div class="field-row">
+                <div class="field"><label for="saleQty">Quantity sold <span class="req">*</span></label><input name="quantity" id="saleQty" type="number" min="1" inputmode="numeric" required></div>
+                <div class="field"><label for="saleDate">Sale date <span class="req">*</span></label><input name="sale_date" id="saleDate" type="date" required></div>
+              </div>
+              <button class="btn btn-primary btn-block" type="submit">Save sale</button>
+            </form>
+          </section>
+          <section class="card">
+            <header class="card-head"><div><h2>Latest sales</h2><p>Most recent 100 transactions</p></div><button class="btn btn-ghost btn-sm" id="refreshSales"><svg class="icon"><use href="#i-refresh"/></svg>Refresh</button></header>
+            <div id="salesTable" class="table-wrap"><div class="loading">Loading sales…</div></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ============ PREDICTIONS ============ -->
+      <section id="predictionsView" class="view hidden" aria-labelledby="pageTitle">
+        <div class="alert alert-info">
+          <svg class="icon"><use href="#i-shield"/></svg>
+          <div><strong>Decision support only.</strong><span>Expired stock must never be sold. Follow pharmacy and distributor procedures — the pharmacist makes the final decision.</span></div>
+        </div>
+        <section class="card">
+          <header class="card-head">
+            <div><h2>Expiry-risk predictions</h2><p id="modelStatus">Checking prediction engine…</p></div>
+            <div class="card-actions"><button class="btn btn-secondary btn-sm" id="refreshPredictions"><svg class="icon"><use href="#i-refresh"/></svg>Recalculate</button></div>
+          </header>
+          <div class="chip-row" id="severityFilters" role="group" aria-label="Filter by severity"></div>
+          <div id="predictionTable" class="table-wrap"><div class="loading">Calculating batch risk…</div></div>
+        </section>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Add medicine dialog -->
+<dialog id="medicineDialog" class="dialog" aria-labelledby="medicineDialogTitle">
+  <form id="medicineForm" novalidate>
+    <header class="dialog-head"><div><h2 id="medicineDialogTitle">Add medicine</h2><p>Add a product to your catalogue</p></div><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button></header>
+    <div class="dialog-body form-grid">
+      <div class="field"><label for="mName">English name <span class="req">*</span></label><input id="mName" name="name_en" required maxlength="180" placeholder="e.g. Panadol Advance"></div>
+      <div class="field"><label for="mNameAr">Arabic name</label><input id="mNameAr" name="name_ar" dir="rtl" placeholder="اسم الدواء"></div>
+      <div class="field"><label for="mIngredient">Active ingredient</label><input id="mIngredient" name="active_ingredient" placeholder="e.g. Paracetamol"></div>
+      <div class="field"><label for="mMaker">Manufacturer</label><input id="mMaker" name="manufacturer" placeholder="e.g. GSK"></div>
+      <div class="field"><label for="mPrice">Unit selling price (EGP) <span class="req">*</span></label><input id="mPrice" name="unit_price" type="number" min="0" step="0.01" inputmode="decimal" required></div>
+    </div>
+    <footer class="dialog-foot"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary" type="submit">Save medicine</button></footer>
+  </form>
+</dialog>
+
+<!-- Add batch dialog -->
+<dialog id="batchDialog" class="dialog" aria-labelledby="batchDialogTitle">
+  <form id="batchForm" novalidate>
+    <header class="dialog-head"><div><h2 id="batchDialogTitle">Add batch</h2><p>Register newly received stock</p></div><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button></header>
+    <div class="dialog-body form-grid">
+      <div class="field span-2"><label for="batchMedicine">Medicine <span class="req">*</span></label><select name="medicine_id" id="batchMedicine" required></select></div>
+      <div class="field"><label for="bCode">Batch code <span class="req">*</span></label><input id="bCode" name="batch_code" required placeholder="e.g. PA-2403"></div>
+      <div class="field"><label for="bQty">Quantity <span class="req">*</span></label><input id="bQty" name="quantity" type="number" min="0" inputmode="numeric" required></div>
+      <div class="field"><label for="bExpiry">Expiry date <span class="req">*</span></label><input id="bExpiry" name="expiry_date" type="date" required></div>
+      <div class="field"><label for="bCost">Purchase price / unit (EGP) <span class="req">*</span></label><input id="bCost" name="purchase_price" type="number" min="0" step="0.01" inputmode="decimal" required></div>
+    </div>
+    <footer class="dialog-foot"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary" type="submit">Save batch</button></footer>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
