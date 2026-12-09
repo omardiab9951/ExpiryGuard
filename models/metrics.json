@@ -1,0 +1,491 @@
+{
+  "test_start": "2024-12-31",
+  "train_rows": 681317,
+  "test_rows": 396727,
+  "final_train_rows": 1248028,
+  "p20_coverage": 0.8793855724465438,
+  "forecast": [
+    {
+      "horizon_days": 14,
+      "model": "ExpiryGuard (LightGBM)",
+      "n": 97209,
+      "WAPE": 0.388,
+      "MAE_units": 5.8465,
+      "bias_pct": -2.8059
+    },
+    {
+      "horizon_days": 14,
+      "model": "baseline: last-28-day rate",
+      "n": 97209,
+      "WAPE": 0.4179,
+      "MAE_units": 6.2971,
+      "bias_pct": 0.6516
+    },
+    {
+      "horizon_days": 14,
+      "model": "baseline: last-91-day rate",
+      "n": 97209,
+      "WAPE": 0.4003,
+      "MAE_units": 6.0319,
+      "bias_pct": 0.4385
+    },
+    {
+      "horizon_days": 14,
+      "model": "baseline: last-364-day rate",
+      "n": 97209,
+      "WAPE": 0.4386,
+      "MAE_units": 6.6091,
+      "bias_pct": 0.7896
+    },
+    {
+      "horizon_days": 14,
+      "model": "baseline: same window last year",
+      "n": 97209,
+      "WAPE": 0.61,
+      "MAE_units": 9.1914,
+      "bias_pct": 1.5741
+    },
+    {
+      "horizon_days": 30,
+      "model": "ExpiryGuard (LightGBM)",
+      "n": 89378,
+      "WAPE": 0.3137,
+      "MAE_units": 10.1229,
+      "bias_pct": -2.1209
+    },
+    {
+      "horizon_days": 30,
+      "model": "baseline: last-28-day rate",
+      "n": 89378,
+      "WAPE": 0.3589,
+      "MAE_units": 11.5795,
+      "bias_pct": 1.1563
+    },
+    {
+      "horizon_days": 30,
+      "model": "baseline: last-91-day rate",
+      "n": 89378,
+      "WAPE": 0.3248,
+      "MAE_units": 10.4798,
+      "bias_pct": 1.3271
+    },
+    {
+      "horizon_days": 30,
+      "model": "baseline: last-364-day rate",
+      "n": 89378,
+      "WAPE": 0.366,
+      "MAE_units": 11.8107,
+      "bias_pct": 1.269
+    },
+    {
+      "horizon_days": 30,
+      "model": "baseline: same window last year",
+      "n": 89378,
+      "WAPE": 0.5092,
+      "MAE_units": 16.4313,
+      "bias_pct": 1.0753
+    },
+    {
+      "horizon_days": 60,
+      "model": "ExpiryGuard (LightGBM)",
+      "n": 81593,
+      "WAPE": 0.2778,
+      "MAE_units": 17.983,
+      "bias_pct": -2.6554
+    },
+    {
+      "horizon_days": 60,
+      "model": "baseline: last-28-day rate",
+      "n": 81593,
+      "WAPE": 0.3341,
+      "MAE_units": 21.6276,
+      "bias_pct": 2.016
+    },
+    {
+      "horizon_days": 60,
+      "model": "baseline: last-91-day rate",
+      "n": 81593,
+      "WAPE": 0.2874,
+      "MAE_units": 18.5992,
+      "bias_pct": 2.0641
+    },
+    {
+      "horizon_days": 60,
+      "model": "baseline: last-364-day rate",
+      "n": 81593,
+      "WAPE": 0.3238,
+      "MAE_units": 20.9566,
+      "bias_pct": 1.4366
+    },
+    {
+      "horizon_days": 60,
+      "model": "baseline: same window last year",
+      "n": 81593,
+      "WAPE": 0.4452,
+      "MAE_units": 28.8176,
+      "bias_pct": 2.0965
+    },
+    {
+      "horizon_days": 90,
+      "model": "ExpiryGuard (LightGBM)",
+      "n": 73848,
+      "WAPE": 0.2729,
+      "MAE_units": 26.6313,
+      "bias_pct": -2.6469
+    },
+    {
+      "horizon_days": 90,
+      "model": "baseline: last-28-day rate",
+      "n": 73848,
+      "WAPE": 0.3299,
+      "MAE_units": 32.1974,
+      "bias_pct": 2.8895
+    },
+    {
+      "horizon_days": 90,
+      "model": "baseline: last-91-day rate",
+      "n": 73848,
+      "WAPE": 0.2804,
+      "MAE_units": 27.3608,
+      "bias_pct": 2.5864
+    },
+    {
+      "horizon_days": 90,
+      "model": "baseline: last-364-day rate",
+      "n": 73848,
+      "WAPE": 0.309,
+      "MAE_units": 30.1586,
+      "bias_pct": 1.4139
+    },
+    {
+      "horizon_days": 90,
+      "model": "baseline: same window last year",
+      "n": 73848,
+      "WAPE": 0.4168,
+      "MAE_units": 40.6744,
+      "bias_pct": 2.5324
+    },
+    {
+      "horizon_days": 180,
+      "model": "ExpiryGuard (LightGBM)",
+      "n": 51119,
+      "WAPE": 0.2753,
+      "MAE_units": 53.6298,
+      "bias_pct": -0.1184
+    },
+    {
+      "horizon_days": 180,
+      "model": "baseline: last-28-day rate",
+      "n": 51119,
+      "WAPE": 0.3528,
+      "MAE_units": 68.7124,
+      "bias_pct": 6.5173
+    },
+    {
+      "horizon_days": 180,
+      "model": "baseline: last-91-day rate",
+      "n": 51119,
+      "WAPE": 0.2951,
+      "MAE_units": 57.4887,
+      "bias_pct": 5.726
+    },
+    {
+      "horizon_days": 180,
+      "model": "baseline: last-364-day rate",
+      "n": 51119,
+      "WAPE": 0.2984,
+      "MAE_units": 58.1243,
+      "bias_pct": 2.9958
+    },
+    {
+      "horizon_days": 180,
+      "model": "baseline: same window last year",
+      "n": 51119,
+      "WAPE": 0.3682,
+      "MAE_units": 71.7138,
+      "bias_pct": 3.4329
+    },
+    {
+      "horizon_days": 365,
+      "model": "ExpiryGuard (LightGBM)",
+      "n": 3580,
+      "WAPE": 0.264,
+      "MAE_units": 104.3613,
+      "bias_pct": 0.0165
+    },
+    {
+      "horizon_days": 365,
+      "model": "baseline: last-28-day rate",
+      "n": 3580,
+      "WAPE": 0.3539,
+      "MAE_units": 139.9027,
+      "bias_pct": 4.4397
+    },
+    {
+      "horizon_days": 365,
+      "model": "baseline: last-91-day rate",
+      "n": 3580,
+      "WAPE": 0.28,
+      "MAE_units": 110.6841,
+      "bias_pct": 0.2791
+    },
+    {
+      "horizon_days": 365,
+      "model": "baseline: last-364-day rate",
+      "n": 3580,
+      "WAPE": 0.296,
+      "MAE_units": 117.019,
+      "bias_pct": 5.4083
+    },
+    {
+      "horizon_days": 365,
+      "model": "baseline: same window last year",
+      "n": 3580,
+      "WAPE": 0.296,
+      "MAE_units": 117.019,
+      "bias_pct": 5.4083
+    }
+  ],
+  "risk": [
+    {
+      "days_to_expiry": 60,
+      "model": "ExpiryGuard (LightGBM)",
+      "n_batches": 45780,
+      "share_truly_at_risk": 0.4866,
+      "precision": 0.826,
+      "recall": 0.7571,
+      "F1": 0.79,
+      "unsold_units_WAPE": 0.3588,
+      "EGP_at_risk_actual": 56836848.89,
+      "EGP_at_risk_predicted": 51931729.8248
+    },
+    {
+      "days_to_expiry": 60,
+      "model": "baseline: last-28-day rate",
+      "n_batches": 45780,
+      "share_truly_at_risk": 0.4866,
+      "precision": 0.7527,
+      "recall": 0.8046,
+      "F1": 0.7777,
+      "unsold_units_WAPE": 0.4266,
+      "EGP_at_risk_actual": 56836848.89,
+      "EGP_at_risk_predicted": 70161427.3971
+    },
+    {
+      "days_to_expiry": 60,
+      "model": "baseline: last-91-day rate",
+      "n_batches": 45780,
+      "share_truly_at_risk": 0.4866,
+      "precision": 0.7884,
+      "recall": 0.8041,
+      "F1": 0.7962,
+      "unsold_units_WAPE": 0.3667,
+      "EGP_at_risk_actual": 56836848.89,
+      "EGP_at_risk_predicted": 58947184.1427
+    },
+    {
+      "days_to_expiry": 60,
+      "model": "baseline: last-364-day rate",
+      "n_batches": 45780,
+      "share_truly_at_risk": 0.4866,
+      "precision": 0.7821,
+      "recall": 0.7954,
+      "F1": 0.7887,
+      "unsold_units_WAPE": 0.4058,
+      "EGP_at_risk_actual": 56836848.89,
+      "EGP_at_risk_predicted": 58282291.0169
+    },
+    {
+      "days_to_expiry": 60,
+      "model": "baseline: same window last year",
+      "n_batches": 45780,
+      "share_truly_at_risk": 0.4866,
+      "precision": 0.7059,
+      "recall": 0.7814,
+      "F1": 0.7417,
+      "unsold_units_WAPE": 0.5846,
+      "EGP_at_risk_actual": 56836848.89,
+      "EGP_at_risk_predicted": 111172487.14
+    },
+    {
+      "days_to_expiry": 90,
+      "model": "ExpiryGuard (LightGBM)",
+      "n_batches": 41898,
+      "share_truly_at_risk": 0.3662,
+      "precision": 0.7987,
+      "recall": 0.6779,
+      "F1": 0.7333,
+      "unsold_units_WAPE": 0.4302,
+      "EGP_at_risk_actual": 33512048.59,
+      "EGP_at_risk_predicted": 29917771.3965
+    },
+    {
+      "days_to_expiry": 90,
+      "model": "baseline: last-28-day rate",
+      "n_batches": 41898,
+      "share_truly_at_risk": 0.3662,
+      "precision": 0.6758,
+      "recall": 0.7898,
+      "F1": 0.7284,
+      "unsold_units_WAPE": 0.5549,
+      "EGP_at_risk_actual": 33512048.59,
+      "EGP_at_risk_predicted": 46670624.5757
+    },
+    {
+      "days_to_expiry": 90,
+      "model": "baseline: last-91-day rate",
+      "n_batches": 41898,
+      "share_truly_at_risk": 0.3662,
+      "precision": 0.7455,
+      "recall": 0.7724,
+      "F1": 0.7587,
+      "unsold_units_WAPE": 0.4563,
+      "EGP_at_risk_actual": 33512048.59,
+      "EGP_at_risk_predicted": 35238551.39
+    },
+    {
+      "days_to_expiry": 90,
+      "model": "baseline: last-364-day rate",
+      "n_batches": 41898,
+      "share_truly_at_risk": 0.3662,
+      "precision": 0.7267,
+      "recall": 0.7347,
+      "F1": 0.7307,
+      "unsold_units_WAPE": 0.504,
+      "EGP_at_risk_actual": 33512048.59,
+      "EGP_at_risk_predicted": 33608639.421
+    },
+    {
+      "days_to_expiry": 90,
+      "model": "baseline: same window last year",
+      "n_batches": 41898,
+      "share_truly_at_risk": 0.3662,
+      "precision": 0.6316,
+      "recall": 0.7374,
+      "F1": 0.6804,
+      "unsold_units_WAPE": 0.7558,
+      "EGP_at_risk_actual": 33512048.59,
+      "EGP_at_risk_predicted": 73108536.29
+    },
+    {
+      "days_to_expiry": 180,
+      "model": "ExpiryGuard (LightGBM)",
+      "n_batches": 29722,
+      "share_truly_at_risk": 0.2341,
+      "precision": 0.7841,
+      "recall": 0.5443,
+      "F1": 0.6426,
+      "unsold_units_WAPE": 0.5252,
+      "EGP_at_risk_actual": 10995040.13,
+      "EGP_at_risk_predicted": 9049840.3889
+    },
+    {
+      "days_to_expiry": 180,
+      "model": "baseline: last-28-day rate",
+      "n_batches": 29722,
+      "share_truly_at_risk": 0.2341,
+      "precision": 0.5455,
+      "recall": 0.8202,
+      "F1": 0.6552,
+      "unsold_units_WAPE": 0.7815,
+      "EGP_at_risk_actual": 10995040.13,
+      "EGP_at_risk_predicted": 23021394.5643
+    },
+    {
+      "days_to_expiry": 180,
+      "model": "baseline: last-91-day rate",
+      "n_batches": 29722,
+      "share_truly_at_risk": 0.2341,
+      "precision": 0.6688,
+      "recall": 0.7641,
+      "F1": 0.7133,
+      "unsold_units_WAPE": 0.5815,
+      "EGP_at_risk_actual": 10995040.13,
+      "EGP_at_risk_predicted": 16160894.574
+    },
+    {
+      "days_to_expiry": 180,
+      "model": "baseline: last-364-day rate",
+      "n_batches": 29722,
+      "share_truly_at_risk": 0.2341,
+      "precision": 0.673,
+      "recall": 0.6874,
+      "F1": 0.6801,
+      "unsold_units_WAPE": 0.6389,
+      "EGP_at_risk_actual": 10995040.13,
+      "EGP_at_risk_predicted": 12667172.0058
+    },
+    {
+      "days_to_expiry": 180,
+      "model": "baseline: same window last year",
+      "n_batches": 29722,
+      "share_truly_at_risk": 0.2341,
+      "precision": 0.5528,
+      "recall": 0.6851,
+      "F1": 0.6119,
+      "unsold_units_WAPE": 0.983,
+      "EGP_at_risk_actual": 10995040.13,
+      "EGP_at_risk_predicted": 21523233.73
+    },
+    {
+      "days_to_expiry": 365,
+      "model": "ExpiryGuard (LightGBM)",
+      "n_batches": 2086,
+      "share_truly_at_risk": 0.1405,
+      "precision": 0.7368,
+      "recall": 0.43,
+      "F1": 0.5431,
+      "unsold_units_WAPE": 0.8021,
+      "EGP_at_risk_actual": 348436.62,
+      "EGP_at_risk_predicted": 348657.3286
+    },
+    {
+      "days_to_expiry": 365,
+      "model": "baseline: last-28-day rate",
+      "n_batches": 2086,
+      "share_truly_at_risk": 0.1405,
+      "precision": 0.3959,
+      "recall": 0.8498,
+      "F1": 0.5401,
+      "unsold_units_WAPE": 1.4046,
+      "EGP_at_risk_actual": 348436.62,
+      "EGP_at_risk_predicted": 1833415.0646
+    },
+    {
+      "days_to_expiry": 365,
+      "model": "baseline: last-91-day rate",
+      "n_batches": 2086,
+      "share_truly_at_risk": 0.1405,
+      "precision": 0.5597,
+      "recall": 0.7679,
+      "F1": 0.6475,
+      "unsold_units_WAPE": 1.0515,
+      "EGP_at_risk_actual": 348436.62,
+      "EGP_at_risk_predicted": 1416033.7909
+    },
+    {
+      "days_to_expiry": 365,
+      "model": "baseline: last-364-day rate",
+      "n_batches": 2086,
+      "share_truly_at_risk": 0.1405,
+      "precision": 0.5913,
+      "recall": 0.6519,
+      "F1": 0.6201,
+      "unsold_units_WAPE": 0.8478,
+      "EGP_at_risk_actual": 348436.62,
+      "EGP_at_risk_predicted": 582453.8318
+    },
+    {
+      "days_to_expiry": 365,
+      "model": "baseline: same window last year",
+      "n_batches": 2086,
+      "share_truly_at_risk": 0.1405,
+      "precision": 0.5913,
+      "recall": 0.6519,
+      "F1": 0.6201,
+      "unsold_units_WAPE": 0.8478,
+      "EGP_at_risk_actual": 348436.62,
+      "EGP_at_risk_predicted": 582453.8318
+    }
+  ]
+}
