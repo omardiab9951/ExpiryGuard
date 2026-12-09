@@ -1,0 +1,10 @@
+sales_raw.csv
+stock_raw.csv
+sales_processed.csv
+stock_processed.csv
+egyptian-drugs.csv
+cleaned_data/
+ExpiryGuard_Cleaned_Data.zip
+.ipynb_checkpoints/
+__pycache__/
+.venv/

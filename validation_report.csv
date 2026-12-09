@@ -1,0 +1,13 @@
+check,passed
+Unique sales row IDs,True
+Unique stock row IDs,True
+Complete sales essentials,True
+Positive sales quantity,True
+Complete stock essentials,True
+Stock balance valid,True
+Stock flows nonnegative,True
+No explicit test entries,True
+Excluded categories absent,True
+Catalog duplicates absent,True
+Positive catalog prices,True
+Catalog names present,True

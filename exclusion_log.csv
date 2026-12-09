@@ -1,0 +1,9 @@
+dataset,reason,rows
+sales,duplicates,0
+sales,non-medicine categories,9188
+sales,invalid demand essentials,0
+stock,duplicates,0
+stock,non-medicine categories,8802
+stock,test entries,650
+stock,invalid stock essentials,0
+egypt,duplicates after trimming,4
