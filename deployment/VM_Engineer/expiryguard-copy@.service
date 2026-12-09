@@ -1,0 +1,17 @@
+[Unit]
+Description=ExpiryGuard Application Instance on Port %i
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=aya
+WorkingDirectory=/home/aya/project/ExpiryGuard-App-fullstack
+EnvironmentFile=/home/aya/project/ExpiryGuard-App-fullstack/.env
+ExecStart=/home/aya/project/ExpiryGuard-App-fullstack/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port %i
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
