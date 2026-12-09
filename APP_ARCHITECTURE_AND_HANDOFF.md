@@ -183,7 +183,7 @@ erDiagram
     }
     predictions {
         serial id PK
-        integer batch_id FK_UK
+        integer batch_id FK "unique"
         date as_of_date
         integer days_to_expiry
         numeric predicted_daily_demand
