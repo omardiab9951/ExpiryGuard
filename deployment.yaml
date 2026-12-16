@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: expiryguard
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: expiryguard
+  template:
+    metadata:
+      labels:
+        app: expiryguard
+    spec:
+      containers:
+        - name: expiryguard
+          image: expiryguard:v3
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
+          env:
+            - name: MODEL_PATH
+              value: "models/expiryguard_model.joblib"
+
+            - name: SEED_DEMO_DATA
+              value: "false"
+
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: expiryguard-db-config
+                  key: DB_HOST
+
+            - name: DB_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: expiryguard-db-config
+                  key: DB_PORT
+
+            - name: DB_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: expiryguard-db-config
+                  key: DB_NAME
+
+            - name: DB_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: expiryguard-db-config
+                  key: DB_USER
+
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: expiryguard-db-secret
+                  key: DB_PASSWORD
+
+            - name: DATABASE_URL
+              value: "postgresql://$(DB_USER):$(DB_PASSWORD)@$(DB_HOST):$(DB_PORT)/$(DB_NAME)"
