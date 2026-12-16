@@ -1,0 +1,31 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: expiryguard-load-data
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: loader
+          image: expiryguard:v3
+          imagePullPolicy: Never
+          command:
+            - sh
+            - -c
+            - |
+              python scripts/load_data.py --dry-run &&
+              python scripts/load_data.py --truncate
+          envFrom:
+            - configMapRef:
+                name: expiryguard-db-config
+            - secretRef:
+                name: expiryguard-db-secret
+          env:
+            - name: DATABASE_URL
+              value: "postgresql+psycopg://$(DB_USER):$(DB_PASSWORD)@$(DB_HOST):$(DB_PORT)/$(DB_NAME)"
+            - name: MODEL_PATH
+              value: "models/expiryguard_model.joblib"
+            - name: SEED_DEMO_DATA
+              value: "false"
