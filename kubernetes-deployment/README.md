@@ -1,21 +1,21 @@
-# ExpiryGuard – Hybrid Cloud Deployment 
+# ExpiryGuard – Hybrid Cloud Deployment
 
 ## 1. Project Overview
 
 ExpiryGuard is a web-based application developed using **FastAPI** and deployed using a **Hybrid Cloud Architecture** that combines Virtual Machine infrastructure, Docker containerization, and Kubernetes orchestration.
 
-Version 3 introduces the updated application architecture, including a trained Machine Learning model, database integration, and a data-loading process.
+Version 3 introduces the updated application architecture, including a trained Machine Learning model, PostgreSQL database integration, and a dedicated data-loading process.
 
 The deployment separates application hosting from database hosting:
 
 - **Ubuntu Virtual Machine:** Hosts PostgreSQL and Nginx.
-- **Docker:** Packages the application, Python dependencies, and required runtime components.
-- **Kubernetes (Minikube):** Manages and runs the application containers inside Pods.
-- **Nginx:** Acts as a reverse proxy and provides browser access to the application through the VM IP.
+- **Docker:** Packages the application, Python dependencies, and runtime components.
+- **Kubernetes (Minikube):** Runs and manages the application containers inside Pods.
+- **Nginx:** Acts as a reverse proxy and provides browser access to the application.
 - **PostgreSQL:** Stores application data outside the Kubernetes cluster.
 - **Machine Learning Model:** Provides the trained model used by the application.
 
-The main objective is to deploy the updated ExpiryGuard application while reusing the existing Kubernetes infrastructure and network configuration.
+The main objective is to deploy the updated ExpiryGuard application while reusing the existing infrastructure and network configuration.
 
 ## 2. System Architecture
 
@@ -27,7 +27,7 @@ The following diagram illustrates the deployment architecture:
                  User / Web Browser
                          |
                          |
-              http://192.168.37.135
+              http://<VM_LAN_IP>
                          |
                       HTTP :80
                          |
@@ -41,7 +41,7 @@ The following diagram illustrates the deployment architecture:
                          |
                          |
                 Proxy to Minikube
-                192.168.49.2:30080
+             <MINIKUBE_NODE_IP>:30080
                          |
                          v
               +----------------------+
@@ -72,9 +72,9 @@ The following diagram illustrates the deployment architecture:
               |   PostgreSQL         |
               |   Ubuntu VM Host     |
               |                      |
-              |   Host: 192.168.49.1 |
-              |   Port: 5432         |
-              |   Database: expiryguard
+              | Host: <VM_DATABASE_IP>|
+              | Port: 5432            |
+              | Database: expiryguard|
               +----------------------+
 ```
 
@@ -100,9 +100,9 @@ The following diagram illustrates the deployment architecture:
 
 When a user accesses the application:
 
-1. The user opens `http://192.168.37.135` in a web browser.
+1. The user opens `http://<VM_LAN_IP>` in a web browser.
 2. Nginx receives the HTTP request on port 80.
-3. Nginx forwards the request to the Minikube NodePort endpoint at `192.168.49.2:30080`.
+3. Nginx forwards the request to the Minikube NodePort endpoint at `<MINIKUBE_NODE_IP>:30080`.
 4. The Kubernetes Service receives the request on port 5000.
 5. The Service forwards the request to one of the available application Pods.
 6. The FastAPI application processes the request using Uvicorn.
@@ -120,17 +120,9 @@ The Ubuntu Virtual Machine was prepared as the main deployment environment.
 
 - Prepared the Ubuntu VM.
 - Transferred and extracted the project files.
-- Allocated sufficient system resources for Docker and Kubernetes.
+- Allocated system resources for Docker and Kubernetes.
 - Installed and configured the required infrastructure services.
 - Verified Docker, Minikube, PostgreSQL, and Nginx.
-
-### Available System Resources
-
-| Resource | Value |
-|---|---:|
-| RAM | 7.2 GiB |
-| Available RAM | 5.8 GiB |
-| Swap | 3.8 GiB |
 
 ### Service Verification
 
@@ -162,46 +154,36 @@ To inspect the available databases:
 sudo -u postgres psql -c '\l'
 ```
 
-The database is owned by or accessible to the application user:
-
-```text
-expiryguard_app
-```
+The database is owned by or accessible to a dedicated application user.
 
 ### 4.2 Database User and Permissions
 
 A dedicated PostgreSQL user is used by the application instead of the PostgreSQL administrator account.
 
-The application user is:
-
-```text
-expiryguard_app
-```
-
-Database permissions are configured to allow the application to access the required database objects.
-
 Example database grants:
 
 ```sql
-GRANT CONNECT ON DATABASE expiryguard TO expiryguard_app;
+GRANT CONNECT ON DATABASE expiryguard TO <DB_USER>;
 
-GRANT USAGE ON SCHEMA public TO expiryguard_app;
+GRANT USAGE ON SCHEMA public TO <DB_USER>;
 
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public
-TO expiryguard_app;
+TO <DB_USER>;
 
 GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public
-TO expiryguard_app;
+TO <DB_USER>;
 ```
+
+Replace `<DB_USER>` with the PostgreSQL application username configured in the deployment environment.
 
 ### 4.3 PostgreSQL Network Configuration
 
 PostgreSQL is configured to accept connections from the Minikube network.
 
-The PostgreSQL host address used by the application is:
+The PostgreSQL host address is represented by:
 
 ```text
-192.168.49.1
+<VM_DATABASE_IP>
 ```
 
 The PostgreSQL port is:
@@ -210,36 +192,36 @@ The PostgreSQL port is:
 5432
 ```
 
-The configuration files are:
+The PostgreSQL configuration files are typically located under:
 
 ```text
-/etc/postgresql/18/main/postgresql.conf
-/etc/postgresql/18/main/pg_hba.conf
+/etc/postgresql/<VERSION>/main/postgresql.conf
+/etc/postgresql/<VERSION>/main/pg_hba.conf
 ```
 
-The PostgreSQL listening configuration includes:
+The listening configuration should include the PostgreSQL interface address:
 
 ```ini
-listen_addresses = 'localhost,192.168.49.1'
+listen_addresses = 'localhost,<VM_DATABASE_IP>'
 ```
 
 The client authentication configuration allows the application user to connect from the Minikube node:
 
 ```ini
-host expiryguard expiryguard_app 192.168.49.2/32 scram-sha-256
+host expiryguard <DB_USER> <MINIKUBE_NODE_IP>/32 scram-sha-256
 ```
 
-After configuration changes, PostgreSQL can be restarted using:
+Replace the placeholders with the actual addresses and username configured in the deployment environment.
+
+After configuration changes, restart PostgreSQL using the appropriate cluster version:
 
 ```bash
-sudo pg_ctlcluster 18 main restart
+sudo pg_ctlcluster <VERSION> main restart
 ```
 
 ### 4.4 Database Connectivity
 
 The application connects to PostgreSQL using environment variables provided through Kubernetes ConfigMaps and Secrets.
-
-The connection settings include:
 
 | Variable | Description |
 |---|---|
@@ -253,7 +235,7 @@ The connection settings include:
 
 Version 3 uses FastAPI as the backend framework.
 
-The application runs using Uvicorn, an ASGI server designed for asynchronous Python web applications.
+The application runs using Uvicorn, an ASGI server designed for Python web applications.
 
 ### 5.1 Main Technologies
 
@@ -286,7 +268,7 @@ Uvicorn runs the application on:
 0.0.0.0:5000
 ```
 
-The application is configured to listen on all container interfaces so Kubernetes can route requests to it.
+The application listens on all container interfaces so Kubernetes can route requests to it.
 
 ### 5.3 Machine Learning Model
 
@@ -433,10 +415,12 @@ It contains the non-sensitive database configuration:
 
 | Variable | Value |
 |---|---|
-| DB_HOST | 192.168.49.1 |
-| DB_PORT | 5432 |
-| DB_NAME | expiryguard |
-| DB_USER | expiryguard_app |
+| DB_HOST | `<VM_DATABASE_IP>` |
+| DB_PORT | `5432` |
+| DB_NAME | `expiryguard` |
+| DB_USER | `<DB_USER>` |
+
+These are placeholders. The actual values are configured in the deployment environment and should not be replaced with real internal addresses in this public documentation.
 
 ### 8.2 Secret
 
@@ -556,8 +540,6 @@ expiryguard
 
 ### 10.1 Deployment Configuration
 
-The main configuration includes:
-
 | Setting | Value |
 |---|---|
 | Deployment name | expiryguard |
@@ -590,6 +572,12 @@ The application container receives:
 - `DB_USER`
 - `DB_PASSWORD`
 - `DATABASE_URL`
+
+The database connection URL uses the Psycopg 3 dialect:
+
+```text
+postgresql+psycopg://
+```
 
 ### 10.3 Applying the Deployment
 
@@ -679,7 +667,7 @@ server {
     server_name _;
 
     location / {
-        proxy_pass http://192.168.49.2:30080;
+        proxy_pass http://<MINIKUBE_NODE_IP>:30080;
 
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
@@ -688,6 +676,8 @@ server {
     }
 }
 ```
+
+Replace `<MINIKUBE_NODE_IP>` with the actual Minikube node IP in the deployment environment.
 
 ### 12.2 Configuration Validation
 
@@ -708,7 +698,7 @@ sudo systemctl reload nginx
 The application is accessed through:
 
 ```text
-http://192.168.37.135
+http://<VM_LAN_IP>
 ```
 
 No application port or NodePort needs to be entered in the browser URL.
@@ -717,16 +707,16 @@ Nginx receives requests on port 80 and forwards them internally to the Kubernete
 
 ## 13. Network Configuration Reference
 
-The following table summarizes the network addresses used during the tested deployment.
+The following table summarizes the network components used during the tested deployment.
 
-| Component | IP Address | Port |
+| Component | Address | Port |
 |---|---|---:|
-| Ubuntu VM (LAN) | 192.168.37.135 | 80 |
-| Ubuntu VM (PostgreSQL interface) | 192.168.49.1 | 5432 |
-| Minikube Node | 192.168.49.2 | 30080 |
+| Ubuntu VM (LAN) | `<VM_LAN_IP>` | 80 |
+| Ubuntu VM (PostgreSQL interface) | `<VM_DATABASE_IP>` | 5432 |
+| Minikube Node | `<MINIKUBE_NODE_IP>` | 30080 |
 | Application Pods | Assigned by Kubernetes | 5000 |
 
-**Note:** These are the IP addresses observed in the deployment environment. VM, Minikube, and Pod IP addresses may change when the environment is recreated or its network configuration changes.
+**Note:** The placeholders represent environment-specific addresses. VM, Minikube, and Pod IP addresses may change when the environment is recreated or its network configuration changes.
 
 ## 14. Deployment Verification
 
@@ -802,7 +792,7 @@ curl http://$(minikube ip):30080/api/health
 ### Test Browser Access
 
 ```bash
-curl -I http://192.168.37.135
+curl -I http://<VM_LAN_IP>
 ```
 
 ## 15. Problems Encountered and Solutions
@@ -892,6 +882,6 @@ Ubuntu VM + PostgreSQL + Nginx + Docker + Minikube + Kubernetes + FastAPI + Uvic
 
 **Docker Image:** `expiryguard:v3`
 
-**Application URL:** `http://192.168.37.135`
+**Application URL:** `http://<VM_LAN_IP>`
 
 **Deployment Result:** Version 3 deployed using the existing hybrid infrastructure.
