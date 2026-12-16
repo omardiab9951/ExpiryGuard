@@ -51,7 +51,3 @@ As part of the Cloud Computing course project, ExpiryGuard was implemented acros
 ## Project Documentation
 
 Detailed project information, architecture, datasets, and implementation details are available in the `docs/` directory.
-
-## Disclaimer
-
-This project uses synthetic and openly published datasets for educational purposes. ExpiryGuard is designed to support pharmacy inventory decisions and does not replace professional judgment.
