@@ -2,7 +2,7 @@
 
 ## Overview
 
-This stage focuses on deploying the **ExpiryGuard** application using Docker and Kubernetes. The application was containerized using Docker, then deployed and managed through Kubernetes within the existing VM environment.
+This branch focuses on deploying the **ExpiryGuard** application using Docker and Kubernetes. The application was containerized using Docker, then deployed and managed through Kubernetes within the existing VM environment.
 
 The deployment setup provides a structured way to run the application, manage multiple replicas, expose the application through a Kubernetes Service, and load the required data into the PostgreSQL database.
 
