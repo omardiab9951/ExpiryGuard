@@ -68,6 +68,10 @@ function toast(message, error = false) {
 }
 async function api(url, options = {}) {
   const res = await fetch(url, { ...options, headers: { 'Content-Type': 'application/json', ...(options.headers || {}) } });
+  if (res.status === 401) {
+    window.location.replace('/login');
+    throw new Error('Session expired. Redirecting to sign in…');
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const detail = Array.isArray(data.detail) ? data.detail.map((d) => d.msg).join('; ') : data.detail;
@@ -408,6 +412,14 @@ $('#saleForm').addEventListener('submit', (e) => { e.preventDefault(); const for
 }); });
 
 /* ---------- Init ---------- */
+const logoutBtn = $('#logoutBtn');
+if (logoutBtn) {
+  logoutBtn.addEventListener('click', async () => {
+    logoutBtn.disabled = true;
+    try { await fetch('/api/auth/logout', { method: 'POST' }); } catch {}
+    window.location.replace('/login');
+  });
+}
 $('#saleDate').addEventListener('change', () => { $('#saleDate').dataset.edited = '1'; });
 $('#saleDate').value = todayISO();
 $('#saleDate').max = todayISO();

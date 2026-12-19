@@ -1,15 +1,15 @@
 from contextlib import asynccontextmanager
 from datetime import date, timedelta
 import os
-from fastapi import Depends, FastAPI, HTTPException, Query, Request
-from fastapi.responses import HTMLResponse
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import delete, func, insert, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from .database import Base, engine, ensure_schema_migrations, get_db
-from . import models, schemas
+from . import auth, models, schemas
 from .predictor import predictor
 
 
@@ -49,7 +49,41 @@ def invalidate_predictions(db: Session) -> None:
 
 @app.get("/", response_class=HTMLResponse)
 def dashboard(request: Request):
-    return templates.TemplateResponse(request=request, name="index.html", context={})
+    admin = auth.get_current_admin(request)
+    if not admin:
+        return RedirectResponse(url="/login", status_code=302)
+    resp = templates.TemplateResponse(request=request, name="index.html", context={"admin_username": admin})
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+@app.get("/login", response_class=HTMLResponse)
+def login_page(request: Request):
+    if auth.get_current_admin(request):
+        return RedirectResponse(url="/", status_code=302)
+    resp = templates.TemplateResponse(request=request, name="login.html", context={})
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+@app.post("/api/auth/login")
+def login(payload: schemas.LoginIn, response: Response):
+    if not auth.verify_admin_credentials(payload.username, payload.password):
+        raise HTTPException(status_code=401, detail="Invalid admin username or password")
+    username = auth.get_admin_username()
+    auth.set_session_cookie(response, username)
+    return {"authenticated": True, "username": username}
+
+
+@app.post("/api/auth/logout")
+def logout(response: Response):
+    auth.clear_session_cookie(response)
+    return {"authenticated": False}
+
+
+@app.get("/api/auth/me")
+def auth_me(admin: str = Depends(auth.require_admin)):
+    return {"authenticated": True, "username": admin}
 
 
 @app.get("/api/health")
@@ -70,7 +104,7 @@ def health(db: Session = Depends(get_db)):
         raise HTTPException(status_code=503, detail="Database connection failed") from exc
 
 
-@app.get("/api/medicines")
+@app.get("/api/medicines", dependencies=[Depends(auth.require_admin)])
 def list_medicines(db: Session = Depends(get_db)):
     rows = db.scalars(select(models.Medicine).order_by(models.Medicine.name_en)).all()
     return [medicine_dict(m) for m in rows]
@@ -92,7 +126,7 @@ def medicine_dict(m: models.Medicine) -> dict:
     }
 
 
-@app.post("/api/medicines", status_code=201)
+@app.post("/api/medicines", status_code=201, dependencies=[Depends(auth.require_admin)])
 def create_medicine(payload: schemas.MedicineIn, db: Session = Depends(get_db)):
     item = models.Medicine(**payload.model_dump())
     db.add(item)
@@ -105,7 +139,7 @@ def create_medicine(payload: schemas.MedicineIn, db: Session = Depends(get_db)):
     return medicine_dict(item)
 
 
-@app.put("/api/medicines/{medicine_id}")
+@app.put("/api/medicines/{medicine_id}", dependencies=[Depends(auth.require_admin)])
 def update_medicine(medicine_id: int, payload: schemas.MedicineIn, db: Session = Depends(get_db)):
     item = db.get(models.Medicine, medicine_id)
     if not item:
@@ -122,7 +156,7 @@ def update_medicine(medicine_id: int, payload: schemas.MedicineIn, db: Session =
     return medicine_dict(item)
 
 
-@app.delete("/api/medicines/{medicine_id}")
+@app.delete("/api/medicines/{medicine_id}", dependencies=[Depends(auth.require_admin)])
 def delete_medicine(medicine_id: int, db: Session = Depends(get_db)):
     item = db.get(models.Medicine, medicine_id)
     if not item:
@@ -133,7 +167,7 @@ def delete_medicine(medicine_id: int, db: Session = Depends(get_db)):
     return {"message": "Medicine deleted"}
 
 
-@app.get("/api/batches")
+@app.get("/api/batches", dependencies=[Depends(auth.require_admin)])
 def list_batches(
     db: Session = Depends(get_db),
     medicine_id: int | None = None,
@@ -167,7 +201,7 @@ def batch_dict(b: models.Batch, m: models.Medicine, as_of: date | None = None) -
     }
 
 
-@app.post("/api/batches", status_code=201)
+@app.post("/api/batches", status_code=201, dependencies=[Depends(auth.require_admin)])
 def create_batch(payload: schemas.BatchIn, db: Session = Depends(get_db)):
     med = db.get(models.Medicine, payload.medicine_id)
     if not med:
@@ -184,7 +218,7 @@ def create_batch(payload: schemas.BatchIn, db: Session = Depends(get_db)):
     return batch_dict(item, med, effective_as_of(db))
 
 
-@app.put("/api/batches/{batch_id}")
+@app.put("/api/batches/{batch_id}", dependencies=[Depends(auth.require_admin)])
 def update_batch(batch_id: int, payload: schemas.BatchIn, db: Session = Depends(get_db)):
     item = db.get(models.Batch, batch_id)
     if not item:
@@ -204,7 +238,7 @@ def update_batch(batch_id: int, payload: schemas.BatchIn, db: Session = Depends(
     return batch_dict(item, med, effective_as_of(db))
 
 
-@app.delete("/api/batches/{batch_id}")
+@app.delete("/api/batches/{batch_id}", dependencies=[Depends(auth.require_admin)])
 def delete_batch(batch_id: int, db: Session = Depends(get_db)):
     item = db.get(models.Batch, batch_id)
     if not item:
@@ -215,7 +249,7 @@ def delete_batch(batch_id: int, db: Session = Depends(get_db)):
     return {"message": "Batch deleted"}
 
 
-@app.get("/api/sales")
+@app.get("/api/sales", dependencies=[Depends(auth.require_admin)])
 def list_sales(limit: int = Query(100, ge=1, le=500), db: Session = Depends(get_db)):
     stmt = (
         select(models.Sale, models.Medicine, models.Batch.batch_code)
@@ -238,7 +272,7 @@ def list_sales(limit: int = Query(100, ge=1, le=500), db: Session = Depends(get_
     ]
 
 
-@app.post("/api/sales", status_code=201)
+@app.post("/api/sales", status_code=201, dependencies=[Depends(auth.require_admin)])
 def create_sale(payload: schemas.SaleIn, db: Session = Depends(get_db)):
     medicine = db.get(models.Medicine, payload.medicine_id)
     if not medicine:
@@ -348,7 +382,7 @@ def recompute_and_save_predictions(db: Session, as_of: date | None = None) -> li
     return results
 
 
-@app.get("/api/predictions")
+@app.get("/api/predictions", dependencies=[Depends(auth.require_admin)])
 def get_predictions(recalculate: bool = False, as_of: date | None = None, db: Session = Depends(get_db)):
     target_as_of = as_of or effective_as_of(db)
     if not recalculate and as_of is None:
@@ -392,7 +426,7 @@ def get_predictions(recalculate: bool = False, as_of: date | None = None, db: Se
     return recompute_and_save_predictions(db, as_of=target_as_of)
 
 
-@app.get("/api/dashboard")
+@app.get("/api/dashboard", dependencies=[Depends(auth.require_admin)])
 def dashboard_stats(db: Session = Depends(get_db)):
     as_of = effective_as_of(db)
     medicines = db.scalar(select(func.count(models.Medicine.id))) or 0
@@ -421,7 +455,7 @@ def dashboard_stats(db: Session = Depends(get_db)):
     }
 
 
-@app.get("/api/analytics")
+@app.get("/api/analytics", dependencies=[Depends(auth.require_admin)])
 def analytics(db: Session = Depends(get_db)):
     predictions = get_predictions(db=db)
     return {

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Admin sign in for ExpiryGuard pharmacy inventory dashboard">
+  <meta name="theme-color" content="#0F2433">
+  <title>Admin sign in · ExpiryGuard</title>
+  <link rel="icon" href="/static/images/expiryguard-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="auth-page">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.58 10.58a2 2 0 0 0 2.84 2.84"/><path d="M9.88 5.09A9.77 9.77 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.17 4.24"/><path d="M6.61 6.61A17.6 17.6 0 0 0 2 12s3.5 7 10 7a9.8 9.8 0 0 0 5.39-1.61"/><path d="M2 2l20 20"/></symbol>
+</svg>
+
+<main class="auth-shell">
+  <section class="auth-card" aria-labelledby="loginTitle">
+    <div class="auth-brand">
+      <span class="brand-logo"><img src="/static/images/expiryguard-mark.png" alt=""></span>
+      <div>
+        <strong>ExpiryGuard</strong>
+        <small>Pharmacy intelligence</small>
+      </div>
+    </div>
+
+    <div class="auth-head">
+      <h1 id="loginTitle">Admin sign in</h1>
+      <p>Restricted to authorized pharmacy administrators</p>
+    </div>
+
+    <div id="loginError" class="alert alert-danger hidden" role="alert">
+      <svg class="icon"><use href="#i-alert"/></svg>
+      <div><span id="loginErrorText">Invalid credentials.</span></div>
+    </div>
+
+    <form id="loginForm" class="form-stack" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required autofocus placeholder="admin">
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="pass-wrap">
+          <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter admin password">
+          <button type="button" class="pass-toggle" id="togglePassword" aria-label="Show password" aria-pressed="false">
+            <svg class="icon"><use href="#i-eye" id="togglePasswordIcon"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="loginSubmit">
+        <svg class="icon"><use href="#i-lock"/></svg>
+        <span id="loginSubmitText">Sign in</span>
+      </button>
+    </form>
+
+    <p class="auth-foot">
+      <svg class="icon"><use href="#i-shield"/></svg>
+      <span>Admin-only access. Contact the system administrator if you need credentials.</span>
+    </p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const form = document.getElementById('loginForm');
+  const usernameEl = document.getElementById('username');
+  const passwordEl = document.getElementById('password');
+  const errorBox = document.getElementById('loginError');
+  const errorText = document.getElementById('loginErrorText');
+  const submitBtn = document.getElementById('loginSubmit');
+  const submitText = document.getElementById('loginSubmitText');
+  const toggleBtn = document.getElementById('togglePassword');
+  const toggleIcon = document.getElementById('togglePasswordIcon');
+
+  function showError(msg) {
+    errorText.textContent = msg;
+    errorBox.classList.remove('hidden');
+  }
+  function clearError() {
+    errorBox.classList.add('hidden');
+    usernameEl.removeAttribute('aria-invalid');
+    passwordEl.removeAttribute('aria-invalid');
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    const show = passwordEl.type === 'password';
+    passwordEl.type = show ? 'text' : 'password';
+    toggleBtn.setAttribute('aria-pressed', String(show));
+    toggleBtn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    toggleIcon.setAttribute('href', show ? '#i-eye-off' : '#i-eye');
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearError();
+    const username = usernameEl.value.trim();
+    const password = passwordEl.value;
+    if (!username) {
+      usernameEl.setAttribute('aria-invalid', 'true');
+      showError('Please enter your admin username.');
+      usernameEl.focus();
+      return;
+    }
+    if (!password) {
+      passwordEl.setAttribute('aria-invalid', 'true');
+      showError('Please enter your password.');
+      passwordEl.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitText.textContent = 'Signing in…';
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        passwordEl.setAttribute('aria-invalid', 'true');
+        showError(data.detail || 'Invalid admin username or password.');
+        passwordEl.focus();
+        passwordEl.select();
+        return;
+      }
+      window.location.replace('/');
+    } catch {
+      showError('Unable to reach the server. Please try again.');
+    } finally {
+      submitBtn.disabled = false;
+      submitText.textContent = 'Sign in';
+    }
+  });
+})();
+</script>
+</body>
+</html>

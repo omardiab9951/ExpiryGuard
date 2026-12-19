@@ -38,3 +38,8 @@ class SaleIn(BaseModel):
     batch_id: int | None = None
     quantity: float = Field(gt=0)
     sale_date: date = Field(default_factory=date.today)
+
+
+class LoginIn(BaseModel):
+    username: str = Field(min_length=1, max_length=120)
+    password: str = Field(min_length=1, max_length=255)

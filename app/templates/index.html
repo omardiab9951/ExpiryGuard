@@ -33,6 +33,7 @@
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></symbol>
 </svg>
 
 <div class="layout">
@@ -52,6 +53,16 @@
       </ul>
     </nav>
     <div class="sidebar-foot">
+      <div class="admin-bar">
+        <div class="admin-meta">
+          <span class="engine-label">Signed in as</span>
+          <strong id="adminUsername">{{ admin_username or 'admin' }}</strong>
+        </div>
+        <button type="button" class="btn-sidebar-logout" id="logoutBtn" aria-label="Sign out">
+          <svg class="icon"><use href="#i-logout"/></svg>
+          <span>Sign out</span>
+        </button>
+      </div>
       <div class="engine-card" id="engineCard">
         <svg class="icon"><use href="#i-cpu"/></svg>
         <div><span class="engine-label">Prediction engine</span><strong id="engineName">Checking…</strong></div>
